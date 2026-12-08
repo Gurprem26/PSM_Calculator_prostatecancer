@@ -21,15 +21,13 @@ Access the interactive calculator via Streamlit Community Cloud:
 
 ## Overview
 
-This repository hosts a strictly preoperative, leakage-free clinical prediction calculator estimating patient-level risk of **positive surgical margins (PSM)** prior to **robot-assisted radical prostatectomy (RARP)**.
+This repository hosts a strictly preoperative clinical prediction calculator that estimates patient-level risk of **positive surgical margins (PSM)** prior to **robot-assisted radical prostatectomy (RARP)**.
 
 Developed and internally validated on a contemporary single-institution cohort of **757 patients** (605 training / 152 locked holdout; overall PSM prevalence **20.3%** [154/757]; unifocal 14.3%, multifocal 6.1%), the framework evaluates **14 exclusively preoperative predictors** across clinical, multiparametric MRI (mpMRI), and ⁶⁸Ga-PSMA PET/CT domains:
 
 - **Clinical & Biopsy (5):** Age, BMI, preoperative PSA, percentage of positive biopsy cores, and biopsy ISUP Gleason grade group.
 - **Multiparametric MRI (6):** PI-RADS score (v2/v2.1), MRI extraprostatic extension (isolated cT3a), MRI seminal vesicle invasion (cT3b), MRI clinical stage, MRI maximum lesion size, and preoperative prostate volume (cc).
 - **⁶⁸Ga-PSMA PET/CT (3):** Continuous SUVmax, PSMA EPE (hierarchical code 2), and PSMA SVI (hierarchical code 3).
-
-All intraoperative variables (including nerve-sparing plane performed) and postoperative radical prostatectomy pathology variables were excluded from every model to prevent data leakage.
 
 ---
 
@@ -70,21 +68,6 @@ All intraoperative variables (including nerve-sparing plane performed) and posto
 
 ---
 
-## Running Locally & Model Artifact Setup
-
-```bash
-git clone [https://github.com/](https://github.com/)<your-username>/psm_calculator_prostatecancer.git
-cd psm_calculator_prostatecancer
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-### Inference Modes in `app.py`
-1. **Exact Random Forest + Live TreeSHAP Mode (Recommended):** Place your exported scikit-learn pipeline (`rf_psm_model.joblib`, containing `{"pipeline": rf_pipeline, "feature_names": [...]}`) in the repository root and include `scikit-learn`, `joblib`, and `shap` in `requirements.txt`.
-2. **Preview Fallback Mode:** If `rf_psm_model.joblib` is not present, the app automatically runs an explicitly labeled illustrative preview based on the manuscript's full-cohort multivariable odds ratios (Table 2) anchored to the 20.3% baseline prevalence.
-
----
-
 ## Disclaimer & Limitations
 
-This calculator estimates patient-level PSM risk under the surgical care observed in a single tertiary referral center enriched for high- and very-high-risk disease (49.1% NCCN high/very-high risk). It does not demonstrate that altering dissection planes based on predicted risk reduces PSM, has not been externally validated across institutions or in cohorts treated with perioperative androgen-receptor pathway inhibitors, and must not replace independent clinical judgment.
+This calculator estimates patient-level PSM risk under the surgical care observed in a single tertiary referral center enriched for high- and very-high-risk disease (49.1% NCCN high/very-high risk). It does not replace independent clinical judgment.
